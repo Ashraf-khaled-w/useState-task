@@ -9,15 +9,47 @@ A simple React application to track progress through three steps.
 - **Boundary Protection**: Buttons are disabled when you can't go further.
 - **Responsive Design**: Clean and modern UI.
 
-## Screenshots
+## Code Snippets
 
-![Step 1](screenshots/step_1.png)
-_Initial State_
+### App.jsx
 
-![Step 2](screenshots/step_2.png)
-_Step 2_
+```javascript
+import { useState } from "react";
 
-![Step 3](screenshots/step_3.png)
-_Step 3_
+const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new income 🤑"];
 
-## Recent Updates
+function App() {
+  const [steps, setSteps] = useState(1);
+
+  function handlePrevious() {
+    if (steps > 1) setSteps((s) => s - 1);
+  }
+
+  function handleNext() {
+    if (steps < 3) setSteps((s) => s + 1);
+  }
+
+  return (
+    <>
+      <div className="steps">
+        <div className="numbers">
+          <div className={steps >= 1 ? "active" : ""}>1</div>
+          <div className={steps >= 2 ? "active" : ""}>2</div>
+          <div className={steps >= 3 ? "active" : ""}>3</div>
+        </div>
+        <div className="message">{messages[steps - 1]}</div>
+        <div className="buttons">
+          <button onClick={handlePrevious} className={steps === 1 ? "disabled" : ""}>
+            Previous
+          </button>
+          <button onClick={handleNext} className={steps === 3 ? "disabled" : ""}>
+            Next
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default App;
+```
