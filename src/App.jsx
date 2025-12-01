@@ -4,6 +4,7 @@ const messages = ["Learn React ⚛️", "Apply for jobs 💼", "Invest your new 
 
 function App() {
   const [steps, setSteps] = useState(1);
+  const [isVisible, setIsVisible] = useState(true);
 
   function handlePrevious() {
     if (steps > 1) setSteps((s) => s - 1);
@@ -15,7 +16,12 @@ function App() {
 
   return (
     <>
-      <div className="steps">
+      <button onClick={() => setIsVisible((v) => !v)} className="absolute top-0 right-0 m-8">
+        <span className="close">{isVisible ? "X" : "Show again"}</span>
+      </button>
+      <div
+        className={`steps transition-all duration-500 ease ${isVisible ? "opacity-100" : "opacity-0"}`}
+      >
         <div className="numbers">
           <div className={steps >= 1 ? "active" : ""}>1</div>
           <div className={steps >= 2 ? "active" : ""}>2</div>
